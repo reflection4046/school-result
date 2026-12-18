@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "বিষয়ভিত্তিক গড় ও পুরোনো রোল" %}{% endblock %}
+{% block content %}
+<div class="summary-report-page">
+    <div class="summary-report-toolbar no-print">
+        <div>
+            <span class="summary-report-kicker">{% trans "এক নজরে ফলাফল" %}</span>
+            <h1>{% trans "বিষয়ভিত্তিক গড় ও পুরোনো রোল" %}</h1>
+        </div>
+        <div class="summary-print-options">
+            <button class="btn btn-print btn-print-landscape" type="button" onclick="printSummary('landscape')">
+                {% trans "ল্যান্ডস্কেপ প্রিন্ট" %}
+            </button>
+            <button class="btn btn-print btn-print-portrait" type="button" onclick="printSummary('portrait')">
+                {% trans "পোর্ট্রেট প্রিন্ট" %}
+            </button>
+        </div>
+    </div>
+
+    {% if ranked_students %}
+    <div class="table-responsive summary-table-wrap screen-summary-table">
+        <table class="table table-bordered align-middle summary-line-table">
+            <thead class="table-light">
+                <tr>
+                    <th>{% trans "নাম" %}</th>
+                    <th class="text-center">{% trans "পুরোনো রোল" %}</th>
+                    {% for subject in ranked_students.0.subject_rows %}
+                    <th class="text-center">{{ subject.label }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for ranked in ranked_students %}
+                <tr>
+                    <td class="summary-name">{{ ranked.student.name }}</td>
+                    <td class="text-center">{{ ranked.student.display_roll }}</td>
+                    {% for subject in ranked.subject_rows %}
+                    <td class="text-center">{{ subject.average|floatformat:2 }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="print-summary-pages">
+        {% for print_rows in print_pages %}
+        {% if print_rows %}
+        <section class="print-summary-page">
+            <header class="print-summary-header">
+                <div>
+                    <span>{% trans "শিক্ষার্থী ফলাফল" %}</span>
+                    <h2 class="print-summary-title">{% trans "বিষয়ভিত্তিক গড়" %}</h2>
+                </div>
+                <strong class="print-summary-page-number">
+                    {% blocktrans with page=forloop.counter %}পৃষ্ঠা {{ page }} / ৪{% endblocktrans %}
+                </strong>
+            </header>
+            <table class="table table-bordered align-middle summary-line-table">
+                <thead>
+                    <tr>
+                        <th>{% trans "নাম" %}</th>
+                        <th class="text-center">{% trans "পুরোনো রোল" %}</th>
+                        {% for subject in ranked_students.0.subject_rows %}
+                        <th class="text-center">{{ subject.label }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ranked in print_rows %}
+                    <tr>
+                        <td class="summary-name">{{ ranked.student.name }}</td>
+                        <td class="text-center">{{ ranked.student.display_roll }}</td>
+                        {% for subject in ranked.subject_rows %}
+                        <td class="text-center">{{ subject.average|floatformat:2 }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info">{% trans "কোনো শিক্ষার্থী নেই।" %}</div>
+    {% endif %}
+</div>
+
+<script>
+function printSummary(mode) {
+    document.body.classList.remove('print-summary-landscape', 'print-summary-portrait');
+    document.body.classList.add('print-summary-' + mode);
+    window.setTimeout(function () {
+        window.print();
+        window.setTimeout(function () {
+            document.body.classList.remove('print-summary-landscape', 'print-summary-portrait');
+        }, 250);
+    }, 50);
+}
+</script>
+{% endblock %}

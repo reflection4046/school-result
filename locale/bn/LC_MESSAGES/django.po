@@ -1,0 +1,61 @@
+# Bengali translations for project
+msgid ""
+msgstr ""
+"Project-Id-Version: school_site\n"
+"POT-Creation-Date: 2025-12-19 00:00+0000\n"
+"PO-Revision-Date: 2025-12-19 00:00+0000\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Student Results"
+msgstr "শিক্ষার্থী রেজাল্ট"
+
+msgid "শিক্ষার্থী তালিকা"
+msgstr "শিক্ষার্থী তালিকা"
+
+msgid "নতুন শিক্ষার্থী যোগ করুন"
+msgstr "নতুন শিক্ষার্থী যোগ করুন"
+
+msgid "নাম"
+msgstr "নাম"
+
+msgid "রোল"
+msgstr "রোল"
+
+msgid "বিস্তারিত"
+msgstr "বিস্তারিত"
+
+msgid "দেখুন"
+msgstr "দেখুন"
+
+msgid "কোনো শিক্ষার্থী নেই।"
+msgstr "কোনো শিক্ষার্থী নেই।"
+
+msgid "শিক্ষার্থী যুক্ত করুন"
+msgstr "শিক্ষার্থী যুক্ত করুন"
+
+msgid "সংরক্ষণ"
+msgstr "সংরক্ষণ"
+
+msgid "ফিরে যান"
+msgstr "ফিরে যান"
+
+msgid "Result Detail"
+msgstr "রেজাল্ট বিস্তারিত"
+
+msgid "বিষয়"
+msgstr "বিষয়"
+
+msgid "যোগফল (৪ সেমিস্টার)"
+msgstr "যোগফল (৪ সেমিস্টার)"
+
+msgid "গড়"
+msgstr "গড়"
+
+msgid "সকল বিষয়ের গড়ের যোগ"
+msgstr "সকল বিষয়ের গড়ের যোগ"
+
+msgid "তালিকায় ফিরে যান"
+msgstr "তালিকায় ফিরে যান"

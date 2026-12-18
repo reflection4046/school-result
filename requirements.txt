@@ -1,0 +1,5 @@
+django>=4.2
+reportlab>=3.6
+uharfbuzz>=0.57
+gunicorn>=22
+whitenoise>=6

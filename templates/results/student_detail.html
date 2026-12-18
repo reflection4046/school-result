@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "রেজাল্ট" %}{% endblock %}
+{% block content %}
+    <div class="student-result-page">
+        <div class="d-flex justify-content-between align-items-center mb-3 student-result-heading">
+            <h1 class="h4 mb-0">{% blocktrans with name=student.name roll=student.display_roll %}রেজাল্ট: {{ name }} ({{ roll }}){% endblocktrans %}</h1>
+            <div class="d-flex gap-2 no-print">
+                <button class="btn btn-sm btn-primary" type="button" onclick="window.print()">{% trans "প্রিন্ট করুন" %}</button>
+                <a class="btn btn-sm btn-success" href="{% url 'semester_subject_report' student.pk %}">{% trans "বিষয়ভিত্তিক রিপোর্ট" %}</a>
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'student_edit' student.pk %}">{% trans "সম্পাদনা" %}</a>
+                <a class="btn btn-sm btn-secondary" href="{% url 'index' %}">{% trans "তালিকায় ফিরে যান" %}</a>
+            </div>
+        </div>
+
+        <section class="mb-4 student-result-summary" aria-labelledby="exam-summary-title">
+            <h2 id="exam-summary-title" class="h6 mb-3">{% trans "পরীক্ষার সারাংশ" %}</h2>
+            <div class="row g-2 mb-3 student-meta">
+                <div class="col-md-4">
+                    <div class="result-summary-card">
+                        <div class="result-summary-label">{% trans "শিক্ষার্থীর নাম" %}</div>
+                        <div class="result-summary-value">{{ student.name }}</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="result-summary-card">
+                        <div class="result-summary-label">{% trans "পুরোনো রোল নম্বর" %}</div>
+                        <div class="result-summary-value">{{ student.display_roll }}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-2 student-exam-summary">
+                {% for item in exam_summary %}
+                <div class="col-6 col-md">
+                    <div class="result-summary-card">
+                        <div class="result-summary-label">{{ item.label }}</div>
+                        <div class="result-summary-average">{{ item.average|floatformat:2 }} {% trans "গড়" %}</div>
+                    </div>
+                </div>
+                {% endfor %}
+                <div class="col-6 col-md">
+                    <div class="result-summary-card result-overall-average">
+                        <div class="result-summary-label">{% trans "সকল বিষয়ের গড়" %}</div>
+                        <div class="result-summary-value">{{ total_avgs|floatformat:2 }}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>{% trans "বিষয়" %}</th>
+                        <th class="text-center">{% trans "সেম ১" %}</th>
+                        <th class="text-center">{% trans "সেম ২" %}</th>
+                        <th class="text-center">{% trans "সেম ৩" %}</th>
+                        <th class="text-center">{% trans "সেম ৪" %}</th>
+                        <th class="text-end">{% trans "গড়" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in subject_data %}
+                    <tr>
+                        <td>{{ s.label }}</td>
+                        <td class="text-center">{{ s.semesters.0|default_if_none:"" }}</td>
+                        <td class="text-center">{{ s.semesters.1|default_if_none:"" }}</td>
+                        <td class="text-center">{{ s.semesters.2|default_if_none:"" }}</td>
+                        <td class="text-center">{{ s.semesters.3|default_if_none:"" }}</td>
+                        <td class="text-end">{{ s.avg|floatformat:2 }}</td>
+                    </tr>
+                    {% endfor %}
+                    <tr>
+                        <td><strong>{% trans "সকল বিষয়ের গড়ের যোগ" %}</strong></td>
+                        <td colspan="4"></td>
+                        <td colspan="2" class="text-end"><strong>{{ total_avgs|floatformat:2 }}</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

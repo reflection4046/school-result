@@ -1,0 +1,493 @@
+body { font-family: 'Noto Sans Bengali', Arial, sans-serif; }
+.table td, .table th { vertical-align: middle; }
+
+@page summaryLandscape {
+  size: A4 landscape;
+  margin: 7mm;
+}
+
+@page summaryPortrait {
+  size: A4 portrait;
+  margin: 7mm;
+}
+
+.student-result-page .result-summary-card {
+  height: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #dce3eb;
+  border-radius: 0.65rem;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(25 45 70 / 5%);
+}
+
+.student-result-page .result-summary-label {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.student-result-page .result-summary-value {
+  margin-top: 0.2rem;
+  color: #172b4d;
+  font-weight: 700;
+}
+
+.student-result-page .result-summary-average {
+  margin-top: 0.1rem;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.student-result-page .result-overall-average {
+  border-color: #9dbbe8;
+  background: #f0f6ff;
+}
+
+.student-result-page .table {
+  background: #fff;
+  border-color: #dce3eb;
+}
+
+.student-result-page .table thead th {
+  color: #263b5a;
+  white-space: nowrap;
+}
+
+.semester-report-page .semester-report-summary {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.semester-report-page .semester-summary-card {
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.75rem;
+  border: 1px solid #dce3eb;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #64748b;
+  text-align: center;
+}
+
+.semester-report-page .semester-summary-card strong {
+  margin-top: 0.2rem;
+  color: #172b4d;
+  font-size: 1.15rem;
+}
+
+.semester-report-page .semester-summary-card small {
+  color: #475569;
+}
+
+.semester-report-page .semester-summary-average {
+  border-color: #9dbbe8;
+  background: #f0f6ff;
+}
+
+.semester-report-page .semester-report-table {
+  background: #fff;
+}
+
+.semester-report-page .semester-report-table thead th,
+.semester-report-page .semester-report-table tfoot th {
+  background: #edf3f9;
+  color: #263b5a;
+  white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+  .semester-report-page .semester-report-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.summary-report-page .summary-table-wrap {
+  border: 0;
+  border-radius: 1rem;
+  background: #fff;
+  overflow: auto;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 11%);
+}
+
+.summary-report-page .summary-line-table {
+  margin: 0;
+  min-width: 980px;
+  font-size: 1rem;
+  border-collapse: collapse;
+}
+
+.summary-report-page .summary-line-table thead th {
+  height: 58px;
+  padding: 0.85rem 0.65rem;
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+  border: 1px solid rgb(255 255 255 / 18%);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.summary-report-page .summary-line-table tbody td {
+  height: 52px;
+  padding: 0.78rem 0.65rem;
+  border: 1px solid #dbe5f1;
+  font-size: 1rem;
+}
+
+.summary-report-page .summary-line-table tbody tr {
+  min-height: 52px;
+}
+
+.summary-report-page .summary-line-table tbody tr:nth-child(even) {
+  background: #f5f8fc;
+}
+
+.summary-report-page .summary-line-table tbody tr:hover {
+  background: #e8f0ff;
+}
+
+.summary-report-page .summary-line-table .summary-name {
+  min-width: 180px;
+  color: #172b4d;
+  font-weight: 750;
+  text-align: left;
+}
+
+.summary-report-page .summary-line-table .summary-overall {
+  background: #edf4ff;
+  color: #145cba;
+  font-weight: 700;
+}
+
+.summary-report-page .print-summary-pages {
+  display: none;
+}
+
+.summary-report-page .summary-report-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid #cbdcf1;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #ffffff 0%, #edf4ff 100%);
+  box-shadow: 0 8px 24px rgb(30 64 175 / 8%);
+}
+
+.summary-report-page .summary-report-toolbar h1 {
+  margin: 0.15rem 0 0;
+  color: #172b4d;
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.summary-report-page .summary-report-kicker {
+  color: #2563eb;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.summary-report-page .summary-print-options {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.summary-report-page .btn-print {
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.65rem;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 5px 12px rgb(30 64 175 / 18%);
+}
+
+.summary-report-page .btn-print-landscape {
+  background: #1d4ed8;
+}
+
+.summary-report-page .btn-print-portrait {
+  background: #0f766e;
+}
+
+@media (max-width: 767.98px) {
+  .summary-report-page .summary-report-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .summary-report-page .summary-print-options {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .summary-report-page .btn-print {
+    flex: 1;
+  }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 7mm; }
+
+  body,
+  body.bg-light {
+    width: 100% !important;
+  }
+
+  .summary-report-page .screen-summary-table {
+    display: none !important;
+  }
+
+  .summary-report-page .print-summary-pages {
+    display: block;
+    width: 100% !important;
+  }
+
+  .summary-report-page .print-summary-page {
+    width: 100% !important;
+    height: 190mm;
+    min-height: 190mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .summary-report-page .print-summary-page:not(:first-child) {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .summary-report-page .print-summary-header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 4mm;
+    padding: 3mm 4mm;
+    border-radius: 2mm;
+    background: linear-gradient(135deg, #172b4d 0%, #2563eb 100%);
+    color: #fff;
+  }
+
+  .summary-report-page .print-summary-header span {
+    display: block;
+    margin-bottom: 1mm;
+    font-size: 8pt;
+    letter-spacing: 0.08em;
+  }
+
+  .summary-report-page .print-summary-header h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 15pt;
+  }
+
+  .summary-report-page .print-summary-page-number {
+    font-size: 9pt;
+  }
+
+  .summary-report-page .print-summary-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .summary-report-page .print-summary-title {
+    margin: 0 0 3mm;
+    color: #fff !important;
+    font-size: 16pt;
+    font-weight: 700;
+  }
+
+  .summary-report-page .summary-table-wrap {
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .summary-report-page .summary-line-table {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-size: 10pt;
+  }
+
+  .summary-report-page .summary-line-table th:first-child,
+  .summary-report-page .summary-line-table td:first-child {
+    width: 23%;
+  }
+
+  .summary-report-page .summary-line-table th:nth-child(2),
+  .summary-report-page .summary-line-table td:nth-child(2) {
+    width: 12%;
+  }
+
+  .summary-report-page .summary-line-table th:nth-child(n+3),
+  .summary-report-page .summary-line-table td:nth-child(n+3) {
+    width: auto;
+  }
+
+  .summary-report-page .summary-line-table thead {
+    display: table-header-group;
+  }
+
+  .summary-report-page .summary-line-table th,
+  .summary-report-page .summary-line-table td {
+    overflow-wrap: anywhere;
+  }
+
+  .summary-report-page .summary-line-table thead th {
+    padding: 2.5mm 1mm;
+    background: #1d4ed8 !important;
+    color: #fff !important;
+    border: 0.35mm solid #fff !important;
+    font-size: 9.5pt;
+  }
+
+  .summary-report-page .summary-line-table > :not(caption) > * > * {
+    height: 9mm;
+    min-height: 9mm;
+    padding: 1.25mm 1mm !important;
+    border: 0.35mm solid #64748b !important;
+    vertical-align: middle !important;
+  }
+
+  .summary-report-page .summary-line-table tbody tr:nth-child(even) {
+    background: #f1f5f9 !important;
+  }
+
+  .summary-report-page .summary-line-table tbody tr {
+    height: 9mm;
+  }
+
+  .summary-report-page .summary-line-table tbody td {
+    border-left: 0.35mm solid #64748b !important;
+    border-right: 0.35mm solid #64748b !important;
+  }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 7mm; }
+
+  html,
+  body,
+  body.bg-light {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 9pt !important;
+    line-height: 1.1 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main.container {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .student-result-page {
+    width: 100%;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .student-result-heading {
+    margin-bottom: 0.3rem !important;
+  }
+
+  .student-result-heading h1 {
+    font-size: 15pt;
+  }
+
+  .student-result-summary {
+    margin-bottom: 0.4rem !important;
+  }
+
+  .student-result-summary h2 {
+    margin-bottom: 0.3rem !important;
+    font-size: 10pt;
+  }
+
+  .student-result-page .row {
+    display: grid !important;
+    gap: 4px !important;
+    margin: 0 !important;
+  }
+
+  .student-result-page .student-meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 4px !important;
+  }
+
+  .student-result-page .student-exam-summary {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .student-result-page .row > * {
+    width: auto !important;
+    padding: 0 !important;
+  }
+
+  .student-result-page .result-summary-card {
+    min-height: 0;
+    padding: 5px 8px !important;
+    border-color: #cbd5e1;
+    border-radius: 4px;
+    box-shadow: none;
+  }
+
+  .student-result-page .result-summary-label,
+  .student-result-page .result-summary-average {
+    font-size: 8pt;
+  }
+
+  .student-result-page .result-summary-value {
+    margin-top: 1px;
+    font-size: 9pt;
+  }
+
+  .table-responsive {
+    overflow: visible !important;
+  }
+
+  .student-result-page .table {
+    width: 100% !important;
+    margin: 0 !important;
+    font-size: 8.5pt;
+  }
+
+  .student-result-page .table > :not(caption) > * > * {
+    padding: 3px 6px !important;
+    background-color: #fff !important;
+    color: #111 !important;
+    border-color: #aab4c0 !important;
+  }
+
+  .student-result-page .table thead th {
+    background-color: #eaf0f7 !important;
+    font-size: 8pt;
+  }
+
+  .student-result-page .table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

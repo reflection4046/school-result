@@ -1,0 +1,38 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}School Results{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-" crossorigin="anonymous">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 no-print">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">{% trans "স্কুল রেজাল্ট" %}</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">{% trans "তালিকা" %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'result_summary_report' %}">{% trans "গড়ের সারাংশ" %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'student_add' %}">{% trans "নতুন" %}</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  {% block content %}{% endblock %}
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="" crossorigin="anonymous"></script>
+  <script>
+    // Localized validation messages available to site.js
+    window.VALIDATION_MESSAGES = {
+      range: "{% trans "অনুগ্রহ করে ০ থেকে ১০০ পর্যন্ত একটি সংখ্যা লিখুন" %}",
+      invalid_number: "{% trans "অবৈধ মান — শুধুমাত্র ০ থেকে ১০০ পর্যন্ত মান গ্রহণযোগ্য" %}",
+      required: "{% trans "এই ক্ষেত্রটি আবশ্যক হলে পূরণ করুন" %}"
+    };
+  </script>
+  <script src="{% static 'js/site.js' %}"></script>
+</body>
+</html>

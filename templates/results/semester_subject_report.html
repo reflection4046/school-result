@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "সকল সেমিস্টারের বিষয়ভিত্তিক ফলাফল" %}{% endblock %}
+{% block content %}
+<div class="semester-report-page">
+    <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+        <div>
+            <h1 class="h4 mb-1">{% trans "সকল সেমিস্টারের বিষয়ভিত্তিক ফলাফল" %}</h1>
+            <div class="text-muted">{{ student.name }} — {% trans "রোল" %}: {{ student.roll }}</div>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-primary" type="button" onclick="window.print()">{% trans "প্রিন্ট করুন" %}</button>
+            <a class="btn btn-sm btn-outline-secondary" href="{% url 'student_detail' student.pk %}">{% trans "পূর্বের রেজাল্ট" %}</a>
+        </div>
+    </div>
+
+    <section class="semester-report-summary mb-3" aria-label="{% trans 'সারাংশ' %}">
+        <div class="semester-summary-card">
+            <span>{% trans "সকল সেমিস্টারের যোগফল" %}</span>
+            <strong>{{ all_semester_sum }}</strong>
+        </div>
+        <div class="semester-summary-card semester-summary-average">
+            <span>{% trans "সকল সেমিস্টারের গড়" %}</span>
+            <strong>{{ all_semester_average|floatformat:2 }}</strong>
+        </div>
+        {% for total in semester_totals %}
+        <div class="semester-summary-card">
+            <span>{% blocktrans with semester=forloop.counter %}সেমিস্টার {{ semester }}{% endblocktrans %}</span>
+            <strong>{{ total }}</strong>
+        </div>
+        {% endfor %}
+    </section>
+
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle semester-report-table">
+            <thead class="table-light">
+                <tr>
+                    <th>{% trans "বিষয়" %}</th>
+                    <th class="text-center">{% trans "সেমিস্টার ১" %}</th>
+                    <th class="text-center">{% trans "সেমিস্টার ২" %}</th>
+                    <th class="text-center">{% trans "সেমিস্টার ৩" %}</th>
+                    <th class="text-center">{% trans "সেমিস্টার ৪" %}</th>
+                    <th class="text-center">{% trans "যোগফল" %}</th>
+                    <th class="text-center">{% trans "গড় নম্বর" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in subject_rows %}
+                <tr>
+                    <td><strong>{{ row.label }}</strong></td>
+                    <td class="text-center">{{ row.semesters.0 }}</td>
+                    <td class="text-center">{{ row.semesters.1 }}</td>
+                    <td class="text-center">{{ row.semesters.2 }}</td>
+                    <td class="text-center">{{ row.semesters.3 }}</td>
+                    <td class="text-center"><strong>{{ row.sum }}</strong></td>
+                    <td class="text-center"><strong>{{ row.average|floatformat:2 }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th>{% trans "সেমিস্টার মোট" %}</th>
+                    {% for total in semester_totals %}
+                    <th class="text-center">{{ total }}</th>
+                    {% endfor %}
+                    <th class="text-center">{{ all_semester_sum }}</th>
+                    <th class="text-center">{{ all_semester_average|floatformat:2 }}</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+{% endblock %}

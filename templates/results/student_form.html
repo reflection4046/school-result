@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% if is_edit %}{% trans "শিক্ষার্থী সম্পাদনা" %}{% else %}{% trans "শিক্ষার্থী যুক্ত করুন" %}{% endif %}{% endblock %}
+{% block content %}
+    <h1 class="h4 mb-3">{% if is_edit %}{% trans "শিক্ষার্থী সম্পাদনা" %}{% else %}{% trans "শিক্ষার্থী যুক্ত করুন" %}{% endif %}</h1>
+    <form id="student-form" method="post" novalidate>
+        {% csrf_token %}
+        <div class="card mb-3">
+            <div class="card-header">{% trans "Student Info" %}</div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                        {% for error in form.name.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-md-6">
+                        {{ form.roll.label_tag }}
+                        {{ form.roll }}
+                        {% for error in form.roll.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% comment %} Subjects grouped into cards {% endcomment %}
+        {% for subj in subjects %}
+            <div class="card mb-3">
+                <div class="card-header">{{ subj.label }}</div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        {% for field in subj.fields %}
+                            <div class="col-md-3">
+                                {{ field.label_tag }}
+                                {{ field }}
+                                {% for error in field.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+
+        <div class="d-flex justify-content-end">
+            <button id="submit-btn" class="btn btn-primary" type="submit">{% trans "সংরক্ষণ" %}</button>
+            {% if is_edit %}
+            <a class="btn btn-link ms-2" href="{% url 'student_detail' student.pk %}">{% trans "ফিরে যান" %}</a>
+            {% else %}
+            <a class="btn btn-link ms-2" href="{% url 'index' %}">{% trans "ফিরে যান" %}</a>
+            {% endif %}
+        </div>
+    </form>
+
+{% endblock %}
