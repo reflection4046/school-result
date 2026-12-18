@@ -2,6 +2,7 @@ services:
   - type: web
     name: school-result
     runtime: python
+    plan: free
     buildCommand: ./build.sh
     startCommand: gunicorn school_site.wsgi:application
     envVars:
