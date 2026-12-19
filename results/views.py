@@ -4,6 +4,10 @@ from .forms import StudentForm
 from io import BytesIO
 from pathlib import Path
 from django.http import HttpResponse
+from django.core.cache import cache
+from html import escape
+import re
+import hashlib
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet
@@ -29,8 +33,24 @@ SUBJECT_ORDER = ['bangla', 'english', 'math', 'environment', 'bangla_hand', 'eng
 
 PDF_FONT_NAME = 'NotoSansBengali'
 PDF_FONT_PATH = Path(__file__).resolve().parent.parent / 'static' / 'fonts' / 'NotoSansBengali.ttf'
+LATIN_FONT_NAME = 'NotoSans'
+LATIN_FONT_PATH = Path(__file__).resolve().parent.parent / 'static' / 'fonts' / 'NotoSans-Regular.ttf'
 if PDF_FONT_NAME not in pdfmetrics.getRegisteredFontNames():
     pdfmetrics.registerFont(TTFont(PDF_FONT_NAME, str(PDF_FONT_PATH)))
+if LATIN_FONT_NAME not in pdfmetrics.getRegisteredFontNames():
+    pdfmetrics.registerFont(TTFont(LATIN_FONT_NAME, str(LATIN_FONT_PATH)))
+
+
+def pdf_mixed_text(text, style):
+    """Use a Latin font for ASCII text and Bengali font for Bengali text."""
+    parts = re.split(r'([A-Za-z0-9\s.,()/\-]+)', str(text))
+    markup = []
+    for part in parts:
+        if not part:
+            continue
+        font_name = LATIN_FONT_NAME if re.fullmatch(r'[A-Za-z0-9\s.,()/\-]+', part) else PDF_FONT_NAME
+        markup.append(f'<font name="{font_name}">{escape(part)}</font>')
+    return Paragraph(''.join(markup), style)
 
 
 def index(request):
@@ -254,6 +274,22 @@ def result_summary_report(request):
 
 def all_students_pdf(request):
     """Generate a printable PDF with all students, ranked by total average."""
+    semester_fields = [
+        f'{subject}_s{semester}'
+        for subject in SUBJECT_ORDER
+        for semester in range(1, 5)
+    ]
+    fingerprint_rows = list(
+        Student.objects.values_list('pk', 'name', 'roll', *semester_fields)
+    )
+    fingerprint = hashlib.sha1(repr(fingerprint_rows).encode('utf-8')).hexdigest()
+    cache_key = f'students-pdf-v2-{fingerprint}'
+    cached_pdf = cache.get(cache_key)
+    if cached_pdf is not None:
+        response = HttpResponse(cached_pdf, content_type='application/pdf')
+        response['Content-Disposition'] = 'attachment; filename="students.pdf"'
+        return response
+
     students = list(Student.objects.all())
     # compute totals and sort
     for st in students:
@@ -285,18 +321,18 @@ def all_students_pdf(request):
     body_style.fontSize = 9
     body_style.shaping = True
 
-    data = [[Paragraph(text, header_style) for text in [
+    data = [[pdf_mixed_text(text, header_style) for text in [
         'নাম', 'রোল', 'নতুন রোল', 'গড় (সকল বিষয়)'
     ]]]
     for s in students:
         data.append([
-            Paragraph(str(s.name), body_style),
-            Paragraph(str(s.roll), body_style),
-            Paragraph(str(s.new_roll), body_style),
-            Paragraph(f"{s.total_avgs:.2f}", body_style),
+            pdf_mixed_text(s.name, body_style),
+            pdf_mixed_text(s.roll, body_style),
+            pdf_mixed_text(s.new_roll, body_style),
+            pdf_mixed_text(f"{s.total_avgs:.2f}", body_style),
         ])
 
-    table = Table(data, colWidths=[220, 60, 60, 80])
+    table = Table(data, colWidths=[220, 60, 60, 80], repeatRows=1)
     table.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
         ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
@@ -310,6 +346,7 @@ def all_students_pdf(request):
 
     pdf = buffer.getvalue()
     buffer.close()
+    cache.set(cache_key, pdf, timeout=300)
     response = HttpResponse(content_type='application/pdf')
     response['Content-Disposition'] = 'attachment; filename="students.pdf"'
     response.write(pdf)
